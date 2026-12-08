@@ -773,6 +773,10 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden && pauseTest) pauseTest(); });
   window.addEventListener('pagehide', () => { if (pauseTest) pauseTest(); });
   window.addEventListener('resize', setHdr);
+  // Nagłówek zmienia wysokość też bez zmiany okna (doładowane czcionki, chip „⏸ w toku”, zawinięte menu),
+  // a od --hdr zależy, gdzie przykleja się panel z zegarem i pauzą.
+  if (window.ResizeObserver) new ResizeObserver(setHdr).observe(document.querySelector('header'));
+  if (document.fonts) document.fonts.ready.then(setHdr);
   try { render(); } catch (err) {
     content.innerHTML = '<p id="error">Nie udało się wyświetlić strony: ' + err.message + '</p>';
   }
